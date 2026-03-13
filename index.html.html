@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Zhou Cancan | Visual Refraction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;700;1,400&family=Inter:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --mint: #A8D8D9; }
+        body { font-family: 'Inter', sans-serif; margin: 0; background: #bcebef; overflow-x: hidden; }
+        .serif { font-family: 'Playfair Display', serif; }
+
+        /* --- 动态水底焦散背景 --- */
+        .water-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            background: linear-gradient(180deg, #e0faff 0%, #bcebef 100%);
+        }
+        .caustics {
+            position: fixed; top: 0; left: 0; width: 200%; height: 200%;
+            z-index: -1;
+            background-image: radial-gradient(ellipse at center, rgba(255,255,255,0.8) 0%, transparent 70%);
+            background-size: 250px 150px;
+            opacity: 0.2;
+            filter: blur(4px);
+            animation: flow 20s linear infinite;
+        }
+        @keyframes flow {
+            from { transform: translate(-20%, -20%) rotate(0deg); }
+            to { transform: translate(0%, 0%) rotate(5deg); }
+        }
+
+        /* --- 鼠标涟漪交互层 --- */
+        #ripple-canvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1; pointer-events: none;
+        }
+
+        /* --- 页面内容样式 --- */
+        header { height: 60vh; display: flex; align-items: center; justify-content: center; position: relative; z-index: 10; }
+        main { position: relative; z-index: 10; max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+        .img-box { 
+            border-radius: 2rem; overflow: hidden; background: rgba(255,255,255,0.4); 
+            backdrop-filter: blur(10px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); 
+            transition: 0.4s; width: 100%; margin-bottom: 2rem;
+        }
+        .img-box:hover { transform: translateY(-10px); }
+        img, video { width: 100%; display: block; object-fit: cover; }
+        
+        .title-glow {
+            background: linear-gradient(to right, #222, var(--mint), #fff, var(--mint), #222);
+            background-size: 200% auto; -webkit-background-clip: text; color: transparent;
+            animation: shine 5s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+        .tag { text-align: center; opacity: 0.5; letter-spacing: 0.5em; font-size: 0.7rem; margin-bottom: 4rem; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+
+    <div class="water-bg"></div>
+    <div class="caustics"></div>
+    <canvas id="ripple-canvas"></canvas>
+
+    <header>
+        <div class="text-center">
+            <h1 class="serif text-7xl md:text-9xl font-bold title-glow">Zhou Cancan</h1>
+            <p class="tag mt-4">Water & Light Portfolio</p>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <div class="img-box"><video autoplay muted loop playsinline><source src="hero-video.mp4"></video></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="img-box"><img src="powder-1.jpg"></div>
+                <div class="img-box"><img src="powder-2.jpg"></div>
+                <div class="img-box"><img src="powder-3.jpg"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="img-box"><img src="beauty-1.jpg"></div>
+                <div class="img-box"><img src="beauty-2.jpg"></div>
+                <div class="img-box"><img src="beauty-3.jpg"></div>
+            </div>
+        </section>
+
+        <section>
+            <p class="tag">Social Identity</p>
+            <div class="img-box mx-auto max-w-2xl"><img src="主页截图.png"></div>
+        </section>
+
+        <section>
+            <p class="tag">Tourism Vision</p>
+            <div class="img-box"><img src="show-5.jpg"></div>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                <div class="img-box"><img src="show-1.png"></div>
+                <div class="img-box"><img src="show-2.jpg"></div>
+                <div class="img-box"><img src="show-3.jpg"></div>
+                <div class="img-box"><img src="show-4
